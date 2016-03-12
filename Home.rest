@@ -10,9 +10,9 @@ Resources
 | `Get GRAL <download>`__
 | `Add GRAL to your project <usage>`__
 | `API documentation <http://www.erichseifert.de/dev/gral/latest/apidocs/index.html>`__
-| `Examples gallery <examples>`__
-| `Tutorials <tutorials>`__
-| `How-tos <howto>`__
+| `Examples gallery <examples>`__ (TBD)
+| `Tutorials <tutorials>`__ (TBD)
+| `How-tos <howto>`__ (TBD)
 
 Support
 =======
