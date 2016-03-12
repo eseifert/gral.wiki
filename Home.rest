@@ -1,0 +1,21 @@
+.. image:: https://eseifert.github.io/logos/GRAL.png
+    :alt: GRAL – Java Graphing
+
+----
+
+**GRAL** is a free Java library for displaying plots (graphs, diagrams, and charts). The acronym GRAL simply stands for GRAphing Library.
+
+Resources
+=========
+| `Get GRAL <download>`__
+| `Add GRAL to your project <usage>`__
+| `API documentation <http://www.erichseifert.de/dev/gral/latest/apidocs/index.html>`__
+| `Examples gallery <examples>`__
+| `Tutorials <tutorials>`__
+| `How-tos <howto>`__
+
+Support
+=======
+The quickest way to get support is to use the official ``#gral`` IRC channel at freenode.net.
+
+If you think there's a bug of flaw in GRAL, or if you have a suggestion, create a new `issue </eseifert/gral/issues>`__ on github.
