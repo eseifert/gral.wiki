@@ -26,7 +26,6 @@ Plots
 
 Axes
 ====
-(TBD)
 
 | `Use a logarithmic axis <howto-logarithmic-axis>`__
 | `Display date or time labels on my axis <howto-date-time-axis>`__
