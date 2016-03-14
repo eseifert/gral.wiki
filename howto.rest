@@ -13,6 +13,7 @@ Data
 
 Plots
 =====
+(TBD)
 
 | `Make a doughnut plot <howto-doughnut-plot>`__
 | `Create empty sections in a pie plot <howto-pie-plot-gap>`__
@@ -26,6 +27,7 @@ Plots
 
 Axes
 ====
+(TBD)
 
 | `Use a logarithmic axis <howto-logarithmic-axis>`__
 | `Display date or time labels on my axis <howto-date-time-axis>`__
@@ -36,12 +38,14 @@ Axes
 
 Data points
 ===========
+(TBD)
 
 | `Use a different shape for data points <howto-point-shape>`__
 | `Change the size of data points <howto-point-size>`__
 
 Lines
 =====
+(TBD)
 
 | `Use a dashed line to connect data points <howto-dashed-stroke>`__
 | `Cut out data points from lines <howto-line-point-gap>`__
