@@ -1,0 +1,30 @@
+How can I change the position of the legend?
+============================================
+
+By default legends are positioned inside the plot area at the top-left corner. The positioning is controlled by two components:
+
+- The properties ``alignmentX`` and ``alignmentY`` of the legend which require relative floating point values. They are set to 0.0 by default.
+- ``legendLocation`` property of the plot which requires an instance of `​de.erichseifert.gral.util.Location <http://www.erichseifert.de/dev/gral/latest/apidocs/de/erichseifert/gral/util/Location.html>`__. It is set to ``Location.CENTER`` by default. 
+
+The position inside the plot area can be controlled using the ``alignmentX`` and ``alignmentY`` settings of the legend. Here is an example, how to place the legend in the bottom-right corner:
+
+.. code:: java
+
+    plot.getLegend().setAlignmentX(1.0);
+    plot.getLegend().setAlignmentY(1.0);
+
+Here's an example of how to place the legend on the left part of your plotting area: To change the spacing between plot area and legend use the ``legendDistance`` property of the plot. The distance value is defined in font height units, so a value of 2.0 will mean two times the size of the default font:
+
+.. code:: java
+
+    plot.setLegendDistance(2.0);
+
+Legends can also be placed outside the plot area with the ``legendLocation`` property of the plot. The default value ``Location.CENTER`` means inside and could for example be changed to ``Location.SOUTH`` to place the legend below the plot area:
+
+.. code:: java
+
+    plot.setLegendLocation(Location.SOUTH);
+
+----
+
+**Note:** When placing the legend outside the plot area, enough space must be reserved for the legend. This can be done with ``plot.setInsets(java.awt.Insets2D)``.
