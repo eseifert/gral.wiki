@@ -1,3 +1,4 @@
+| `Wiki home <Home>`__
 | `Get GRAL <download>`__
 | `Add GRAL to your project <usage>`__
 | `Examples gallery <gallery>`__
