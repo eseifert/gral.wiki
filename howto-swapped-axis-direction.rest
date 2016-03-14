@@ -1,0 +1,9 @@
+How can I swap the direction of an axis?
+========================================
+
+Usually axes display small values on the left and increasing values to the right. Sometimes, however, you may need to display low values on the right. To do this use the ``shapeDirectionSwapped`` property of the axis renderer to swap the axis direction:
+
+.. code:: java
+
+    AxisRenderer rendererX = plot.getAxisRenderer(XYPlot.AXIS_X);
+    axisRendererX.setShapeDirectionSwapped(true);
