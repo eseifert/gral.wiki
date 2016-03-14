@@ -1,0 +1,18 @@
+How can I load data from a file?
+================================
+
+The package ``de.erichseifert.gral.io.data`` contains several classes for importing data from various sources, like databases or files.
+
+At the moment, the supported file formats are:
+
+- CSV/TSV (comma-separated or tab-separated files)
+- Image files (all image formats supported by Java: BMP, GIF, JPEG, PNG, and WBMP)
+- Audio files (currently there's only support for WAV) 
+
+The following code imports data from a TSV file which contains two columns, one with integer and one with floating-point data:
+
+.. code:: java
+
+    DataReaderFactory factory = DataReaderFactory.getInstance();
+    DataReader reader = factory.get("text/tab-separated-values");
+    reader.read(new FileInputStream(filename), Integer.class, Double.class);
