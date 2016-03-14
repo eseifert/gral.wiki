@@ -1,0 +1,47 @@
+How To Do
+#########
+
+Here, you will find small snippets of GRAL which show how to solve various tasks
+with GRAL.
+
+Data
+====
+
+| `Load data from a file <howto-load-file-data>`__
+| `Sort by a certain column <howto-sort-data>`__
+| `Add a column with row numbers to my data <howto-enumerate-data>`__
+
+Plots
+=====
+
+| `Make a doughnut plot <howto-doughnut-plot>`__
+| `Create empty sections in a pie plot <howto-pie-plot-gap>`__
+| `Add a legend to a plot <howto-add-legend>`__
+| `Change the position of the legend <howto-legend-position>`__
+| `Set the colors for the bars in a bar plot <howto-bar-plot-colors>`__
+| `Add a background image to my plot <howto-background-image>`__
+| `Combine a bar plot with a line plot <howto-combined-bar-line-plot>`__
+| `Change the origin of a plot <howto-change-origin>`__
+| `Change the labels of a legend <howto-change-legend-labels>`__
+
+Axes
+====
+
+| `Use a logarithmic axis <howto-logarithmic-axis>`__
+| `Display date or time labels on my axis <howto-date-time-axis>`__
+| `Rotate axis labels <howto-rotate-axis-labels>`__
+| `Swap the direction of an axis <howto-swapped-axis-direction>`__
+| `Add a second x or y axis to an XYPlot <howto-secondary-axis>`__
+| `Move the y axis completely to the left or to the right <howto-axis-intersection>`__
+
+Data points
+===========
+
+| `Use a different shape for data points <howto-point-shape>`__
+| `Change the size of data points <howto-point-size>`__
+
+Lines
+=====
+
+| `Use a dashed line to connect data points <howto-dashed-stroke>`__
+| `Cut out data points from lines <howto-line-point-gap>`__
