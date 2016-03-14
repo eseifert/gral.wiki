@@ -40,7 +40,6 @@ Axes
 
 Data points
 ===========
-(TBD)
 
 | `Use a different shape for data points <howto-point-shape>`__
 | `Change the size of data points <howto-point-size>`__
