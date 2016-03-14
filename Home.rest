@@ -13,7 +13,7 @@ Resources
 | `API documentation <http://www.erichseifert.de/dev/gral/latest/apidocs/index.html>`__
 | `Examples gallery <examples>`__ (TBD)
 | `Tutorials <tutorials>`__ (TBD)
-| `How-tos <howto>`__ (TBD)
+| `How-tos <howto>`__
 
 
 Support
