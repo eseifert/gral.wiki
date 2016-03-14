@@ -1,0 +1,24 @@
+How can I move the y axis completely to the left or to the right?
+=================================================================
+
+You can use the ``intersection`` property of the axis renderer to move an axis to one side of the plotting area
+
+To move the y-axis to the right:
+
+.. code:: java
+
+    AxisRenderer rendererY = plot.getAxisRenderer(XYPlot.AXIS_Y);
+    rendererY.setIntersection(Double.MAX_VALUE);
+
+To move the y-axis to the left:
+
+.. code:: java
+
+    AxisRenderer rendererY = plot.getAxisRenderer(XYPlot.AXIS_Y);
+    rendererY.setIntersection(-Double.MAX_VALUE);
+
+
+See also
+--------
+
+How-to `Change the origin of a plot <howto-change-origin>`__
