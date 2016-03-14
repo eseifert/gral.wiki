@@ -5,14 +5,14 @@ Bar plots use the ``BarRenderer`` class to render each bar. The ``BarRenderer`` 
 
 For example, to set a single color for all bars:
 
-.. code: java
+.. code:: java
 
     PointRenderer barRenderer = plot.getPointRenderer(data);
     barRenderer.setColor(Color.RED);
 
 To blend two colors over all bars:
 
-.. code: java
+.. code:: java
 
     PointRenderer barRenderer = plot.getPointRenderer(data);
     LinearGradient colorMapper = new LinearGradient(Color.RED, Color.BLUE);
