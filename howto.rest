@@ -13,7 +13,6 @@ Data
 
 Plots
 =====
-(TBD)
 
 | `Make a doughnut plot <howto-doughnut-plot>`__
 | `Create empty sections in a pie plot <howto-pie-plot-gap>`__
