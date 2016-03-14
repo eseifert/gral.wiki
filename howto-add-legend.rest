@@ -1,0 +1,20 @@
+How can I add a legend to a plot?
+=================================
+
+Use the ``legendVisible`` property to turn the legend on and off:
+
+.. code:: java
+
+    plot.setLegendVisible(true);
+
+To change the direction of the legend items set the orientation property of the legend to either ``Orientation.HORIZONTAL`` or ``Orientation.VERTICAL``:
+
+.. code:: java
+
+    plot.getLegend().getLegend().setOrientation(Orientation.HORIZONTAL);
+
+
+See also
+--------
+
+How-to `Change the position of the legend? <howto-legend-position>`__
