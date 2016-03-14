@@ -47,7 +47,6 @@ Data points
 
 Lines
 =====
-(TBD)
 
 | `Use a dashed line to connect data points <howto-dashed-stroke>`__
 | `Cut out data points from lines <howto-line-point-gap>`__
