@@ -1,0 +1,48 @@
+Example gallery
+###############
+
+Line plot showing different possibilities of filtering data:
+
+.. image:: https://eseifert.github.io/gral/gallery/convolution.png
+    :alt: Line plot of convolved data with legend
+    :title: Line plot of convolved data with legend
+
+Stacked plot with an area plot and a line plot:
+
+.. image:: https://eseifert.github.io/gral/gallery/stacked-plots.png
+    :alt: Stacked area plot and line plot with random data
+    :title: Stacked area plot and line plot with random data
+
+A simple pie plot, or donut plot:
+
+.. image:: https://eseifert.github.io/gral/gallery/simple-pie-plot.png
+    :alt: Doughnut chart with gap
+    :title: Doughnut chart with gap
+
+Line plot displaying memory usage of the Java Virtual machine over time:
+
+.. image:: https://eseifert.github.io/gral/gallery/memory-usage.png
+    :alt: Plot showing system and Java memory usage over time
+    :title: Plot showing system and Java memory usage over time
+
+Bubble plot showing a spiral structure:
+
+.. image:: https://eseifert.github.io/gral/gallery/spiral-plot.png
+    :alt: 2D bubble plot of a spiral structure
+    :title: 2D bubble plot of a spiral structure
+
+Box-and-whisker plot:
+
+.. image:: https://eseifert.github.io/gral/gallery/box-plot.png
+    :alt: Box-and-whisker plot
+    :title: Box-and-whisker plot
+
+Bar plot:
+
+.. image:: https://eseifert.github.io/gral/gallery/bar-plot.png
+    :alt: Bar plot with example data, gradients and text labels
+    :title: Bar plot with example data, gradients and text labels
+
+.. image:: https://eseifert.github.io/gral/gallery/histogram.png
+    :alt: Bar plot of a histogram from a data set with random values
+    :title: Bar plot of a histogram from a data set with random values
