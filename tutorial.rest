@@ -1,0 +1,6 @@
+GRAL Tutorials
+##############
+
+| `Plotting a 2D sine graph <xyplot>`__ – A basic impression on the how to get started with data sources, plots, and styling
+| `Importing, filtering, and exporting data <data>`__ – More detailed introduction to data sources and data processing
+| `Styling plots, axes, and data series <styling>`__ – Tutorial on how to produce a nice looking plot 
