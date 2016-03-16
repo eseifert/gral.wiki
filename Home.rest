@@ -11,7 +11,7 @@ Resources
 | `Get GRAL <download>`__
 | `Add GRAL to your project <usage>`__
 | `API documentation <http://www.erichseifert.de/dev/gral/latest/apidocs/index.html>`__
-| `Examples gallery <gallery>`__ (TBD)
+| `Examples gallery <gallery>`__
 | `Tutorials <tutorial>`__ (TBD)
 | `How-tos <howto>`__
 
