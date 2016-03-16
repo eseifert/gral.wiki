@@ -1,5 +1,5 @@
-Example gallery
-###############
+Examples gallery
+################
 
 Line plot showing different possibilities of filtering data:
 
