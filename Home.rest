@@ -8,6 +8,7 @@
 
 Resources
 =========
+| `Comparing GRAL to other libraries`__
 | `Get GRAL <download>`__
 | `Add GRAL to your project <usage>`__
 | `API documentation <http://www.erichseifert.de/dev/gral/latest/apidocs/index.html>`__
