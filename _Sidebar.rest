@@ -1,4 +1,5 @@
 | `Wiki home <Home>`__
+| `Comparison to other libraries <comparison>`__
 | `Get GRAL <download>`__
 | `Add GRAL to your project <usage>`__
 | `Examples gallery <gallery>`__
