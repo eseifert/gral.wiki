@@ -30,6 +30,7 @@ Plots
 Axes
 ====
 
+| `Add a title to an axis <howto-axis-title>`__
 | `Use a logarithmic axis <howto-logarithmic-axis>`__
 | `Display date or time labels on my axis <howto-date-time-axis>`__
 | `Rotate axis labels <howto-rotate-axis-labels>`__
