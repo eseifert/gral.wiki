@@ -44,6 +44,7 @@ Data points
 
 | `Use a different shape for data points <howto-point-shape>`__
 | `Change the size of data points <howto-point-size>`__
+| `Get the pixel coordinates of data points <howto-pixel-coordinates-of-points>`
 
 
 Lines
