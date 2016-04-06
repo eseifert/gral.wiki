@@ -1,6 +1,6 @@
 In GRAL the screen coordinates of the data points are calculated by querying the ``AxisRenderer`` of each axis.
 
-For a two-dimensional x-y plot GRAL queries the renderer of x axis for the horizontal position and the renderer of the y axis for the vertical position. Given values ``x`` and ``y``, it would like as follows:
+For a two-dimensional x-y plot GRAL queries the renderer of x axis for the horizontal position and the renderer of the y axis for the vertical position. Given the data point values ``x`` and ``y``, it would as follows:
 
 .. code:: java
 
