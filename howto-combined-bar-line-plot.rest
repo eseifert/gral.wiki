@@ -13,12 +13,12 @@ We can get a combined bar and line plot by adding a second data series and styli
     BarPlot plot = new BarPlot(barSeries, lineSeries);
 
     // Change the color of all bars
-    PointRenderer barRenderer = plot.getPointRenderer(barSeries);
+    PointRenderer barRenderer = plot.getPointRenderers(barSeries).get(0);
     barRenderer.setColor(Color.LIGHT_GRAY);
 
     // Display the second data series as a line plot
     LineRenderer lineRenderer = new DefaultLineRenderer2D();
     lineRenderer.setColor(Color.RED);
-    plot.setLineRenderer(lineSeries, lineRenderer);
+    plot.setLineRenderers(lineSeries, lineRenderer);
     // The default point renderer (BarRenderer) needs to be deactivated (or changed)
-    plot.setPointRenderer(lineSeries, null);
+    plot.setPointRenderers(lineSeries, null);
