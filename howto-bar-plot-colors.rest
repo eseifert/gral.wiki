@@ -7,14 +7,14 @@ For example, to set a single color for all bars:
 
 .. code:: java
 
-    PointRenderer barRenderer = plot.getPointRenderer(data);
+    PointRenderer barRenderer = plot.getPointRenderers(data).get(0);
     barRenderer.setColor(Color.RED);
 
 To blend two colors over all bars:
 
 .. code:: java
 
-    PointRenderer barRenderer = plot.getPointRenderer(data);
+    PointRenderer barRenderer = plot.getPointRenderers(data).get(0);
     LinearGradient colorMapper = new LinearGradient(Color.RED, Color.BLUE);
     colorMapper.setRange(0, data.getRowCount());
     barRenderer.setColor(colorMapper);
