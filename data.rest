@@ -143,10 +143,10 @@ line in a nice x-y plot:
 
     XYPlot plot = new XYPlot(data, filtered);
 
-    plot.setPointRenderer(filtered, null);
+    plot.setPointRenderers(filtered, null);
     DefaultLineRenderer2D lineRenderer = new DefaultLineRenderer2D();
     lineRenderer.setColor(Color.BLUE);
-    plot.setLineRenderer(filtered, lineRenderer);
+    plot.setLineRenderers(filtered, lineRenderer);
 
 The code first creates an of instance of ``de.erichseifert.gral.plots.XYPlot``
 and passes the data sources to its constructor. By default the data sources are
@@ -156,7 +156,7 @@ sets the point renderer to ``null``. This will cause no point to be displayed.
 Next, a ``de.erichseifert.gral.plots.lines.DefaultLineRenderer2D`` object is
 created. The color setting of renderer are then changed using the
 ``setColor`` method. Finally, the data source and the line renderer objects
-are connected using the method ``setLineRenderer`` of the ``XYPlot``
+are connected using the method ``setLineRenderers`` of the ``XYPlot``
 instance.
 
 This image shows the result of our little tutorial:
@@ -201,10 +201,10 @@ Java Swing window:
 
             XYPlot plot = new XYPlot(data, filtered);
 
-            plot.setPointRenderer(filtered, null);
+            plot.setPointRenderers(filtered, null);
             DefaultLineRenderer2D lineRenderer = new DefaultLineRenderer2D();
-            lineRenderer.seColor(Color.BLUE);
-            plot.setLineRenderer(filtered, lineRenderer);
+            lineRenderer.setColor(Color.BLUE);
+            plot.setLineRenderers(filtered, lineRenderer);
 
             plot.setInsets(new Insets2D.Double(20.0, 50.0, 40.0, 20.0));
             getContentPane().add(new InteractivePanel(plot), BorderLayout.CENTER);
