@@ -97,7 +97,7 @@ So we use the following code to change the settings of the corresponding ``Point
     PointRenderer points1 = new DefaultPointRenderer();
     points1.setShape(new Ellipse2D.Double(-3.0, -3.0, 6.0, 6.0));
     points1.setColor(new Color(0.0f, 0.3f, 1.0f, 0.3f));
-    plot.setPointRenderer(series1, points1);
+    plot.setPointRenderers(series1, points1);
 
 We do the same for *Series 2* and change it so that all its points are displayed as
 semi-transparent black rectangles:
@@ -107,7 +107,7 @@ semi-transparent black rectangles:
     PointRenderer points2 = new DefaultPointRenderer();
     points2.setShape(new Rectangle2D.Double(-2.5, -2.5, 5.0, 5.0));
     points2.setColor(new Color(0.0f, 0.0f, 0.0f, 0.3f));
-    plot.setPointRenderer(series2, points2);
+    plot.setPointRenderers(series2, points2);
 
 This is the result of adjusting the point renderers:
 
@@ -121,8 +121,8 @@ Finally, we will make the axes nicer. We'll give each axis a label, so it can be
 
 .. code:: java
 
-    plot.getAxisRenderer(XYPlot.AXIS_X).setLabel("X");
-    plot.getAxisRenderer(XYPlot.AXIS_Y).setLabel("Y");
+    plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setLabel("X");
+    plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setLabel("Y");
 
 Although the default spacing of tick marks usually leads to good results, sometimes
 it needs to be adjusted. To get the correct spacing for each axis it is necessary to
@@ -130,8 +130,8 @@ chage the ``TICKS_SPACING`` setting of the x and y axis to suitable values:
 
 .. code:: java
 
-    plot.getAxisRenderer(XYPlot.AXIS_X).setTickSpacing(1.0);
-    plot.getAxisRenderer(XYPlot.AXIS_Y).setTickSpacing(2.0);
+    plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setTickSpacing(1.0);
+    plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setTickSpacing(2.0);
 
 Now, we will move the axes to the border of our plot area. To do this, we simply move
 the intersection point to most negative value that is allowed:
@@ -139,8 +139,8 @@ the intersection point to most negative value that is allowed:
 
 .. code:: java
 
-    plot.getAxisRenderer(XYPlot.AXIS_X).setIntersection(-Double.MAX_VALUE);
-    plot.getAxisRenderer(XYPlot.AXIS_Y).setIntersection(-Double.MAX_VALUE);
+    plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setIntersection(-Double.MAX_VALUE);
+    plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setIntersection(-Double.MAX_VALUE);
 
 This is the result of styling the axis renderers:
 
@@ -212,20 +212,20 @@ Finally, here is the code for a displaying the plot in a Java Swing frame:
             PointRenderer points1 = new DefaultPointRenderer();
             points1.setShape(new Ellipse2D.Double(-3.0, -3.0, 6.0, 6.0));
             points1.setColor(new Color(0.0f, 0.3f, 1.0f, 0.3f));
-            plot.setPointRenderer(series1, points1);
+            plot.setPointRenderers(series1, points1);
 
             PointRenderer points2 = new DefaultPointRenderer();
             points2.setShape(new Rectangle2D.Double(-2.5, -2.5, 5, 5));
             points2.setColor(new Color(0.0f, 0.0f, 0.0f, 0.3f));
-            plot.setPointRenderer(series2, points2);
+            plot.setPointRenderers(series2, points2);
 
             // Style axes
-            plot.getAxisRenderer(XYPlot.AXIS_X).setLabel("X");
-            plot.getAxisRenderer(XYPlot.AXIS_Y).setLabel("Y");
-            plot.getAxisRenderer(XYPlot.AXIS_X).setTickSpacing(1.0);
-            plot.getAxisRenderer(XYPlot.AXIS_Y).setTickSpacing(2.0);
-            plot.getAxisRenderer(XYPlot.AXIS_X).setIntersection(-Double.MAX_VALUE);
-            plot.getAxisRenderer(XYPlot.AXIS_Y).setIntersection(-Double.MAX_VALUE);
+            plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setLabel("X");
+            plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setLabel("Y");
+            plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setTickSpacing(1.0);
+            plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setTickSpacing(2.0);
+            plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setIntersection(-Double.MAX_VALUE);
+            plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setIntersection(-Double.MAX_VALUE);
 
             // Display on screen
             getContentPane().add(new InteractivePanel(plot), BorderLayout.CENTER);
