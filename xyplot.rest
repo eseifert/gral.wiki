@@ -109,7 +109,7 @@ use a very basic renderer
 
     ...
     LineRenderer lines = new DefaultLineRenderer2D();
-    plot.setLineRenderer(data, lines);
+    plot.setLineRenderers(data, lines);
     ...
 
 
@@ -121,8 +121,8 @@ lines:
 
     ...
     Color color = new Color(0.0f, 0.3f, 1.0f);
-    plot.getPointRenderer(data).setColor(color);
-    plot.getLineRenderer(data).setColor(color);
+    plot.getPointRenderers(data).get(0).setColor(color);
+    plot.getLineRenderers(data).get(0).setColor(color);
     ...
 
 
@@ -153,10 +153,10 @@ So this is the final code of our small example:
             XYPlot plot = new XYPlot(data);
             getContentPane().add(new InteractivePanel(plot));
             LineRenderer lines = new DefaultLineRenderer2D();
-            plot.setLineRenderer(data, lines);
+            plot.setLineRenderers(data, lines);
             Color color = new Color(0.0f, 0.3f, 1.0f);
-            plot.getPointRenderer(data).setColor(color);
-            plot.getLineRenderer(data).setColor(color);
+            plot.getPointRenderers(data).get(0).setColor(color);
+            plot.getLineRenderers(data).get(0).setColor(color);
         }
 
         public static void main(String[] args) {
