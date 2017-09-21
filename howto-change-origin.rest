@@ -8,10 +8,10 @@ As an example, we take a standard x-y plot, which has its origin at (0, 0) by de
 .. code:: java
 
     // The x axis intersects the y axis at –2
-    AxisRenderer rendererX = plot.getAxisRenderers(XYPlot.AXIS_X).get(0);
+    AxisRenderer rendererX = plot.getAxisRenderer(XYPlot.AXIS_X);
     rendererX.setIntersection(-2);
     // The y axis intersect the x axis at –4
-    AxisRenderer rendererY = plot.getAxisRenderers(XYPlot.AXIS_Y).get(0);
+    AxisRenderer rendererY = plot.getAxisRenderer(XYPlot.AXIS_Y);
     rendererY.setIntersection(-4);
 
 See also
