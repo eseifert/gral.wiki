@@ -1,9 +1,9 @@
 How can I cut out data points from lines?
 =========================================
 
-When displaying lines and data points, it's often desirable to have a border cut out from lines to make the data points more visible. Use the ``gap`` property of the line renderer to do this:
+When displaying lines and data points, it's often desirable to have a border cut out from lines to make the data points more visible. Use the ``gap`` property of the current line renderer to do this:
 
 .. code:: java
 
-    LineRenderer lineRenderer = plot.getLineRenderer(data);
+    LineRenderer lineRenderer = plot.getLineRenderers(data).get(0);
     lineRenderer.setGap(1.0);
