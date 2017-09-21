@@ -7,7 +7,7 @@ You can define a completely new shape:
 
 .. code:: java
 
-    PointRenderer pointRenderer = plot.getPointRenderer(data);
+    PointRenderer pointRenderer = plot.getPointRenderers(data).get(0);
     // Create a new rectangle which is 10 units wide and 20 units high
     Shape newShape = new Rectangle.Double(-5.0, -10.0, 10.0, 20.0);
     pointRenderer.setShape(newShape);
@@ -16,7 +16,7 @@ You can scale the current shape:
 
 .. code:: java
 
-    PointRenderer pointRenderer = plot.getPointRenderer(data);
+    PointRenderer pointRenderer = plot.getPointRenderers(data).get(0);
     Shape oldShape = pointRenderer.getShape();
     // Get a new shape that is twice as large
     Shape newShape = AffineTransform.getScaleInstance(2.0, 2.0).createTransformedShape(oldShape);
