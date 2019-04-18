@@ -1,0 +1,4 @@
+.. code:: python
+
+    BarRenderer pointRenderer = (BarRenderer) plot.getPointRenderers(data).get(0);
+    pointRenderer.setValueLocation(Location.SOUTH);
