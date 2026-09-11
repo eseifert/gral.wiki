@@ -5,13 +5,15 @@
 
 **GRAL** is a free Java library for displaying plots (graphs, diagrams, and charts). The acronym GRAL simply stands for GRAphing Library.
 
+The current release is **0.12**. It requires **Java 11** or later and has no compile-time dependencies.
+
 
 Resources
 =========
 | `Comparing GRAL to other libraries <comparison>`__
 | `Get GRAL <download>`__
 | `Add GRAL to your project <usage>`__
-| `API documentation <http://www.erichseifert.de/dev/gral/latest/apidocs/index.html>`__
+| `API documentation <https://www.erichseifert.de/dev/gral/latest/apidocs/index.html>`__
 | `Examples gallery <gallery>`__
 | `Tutorials <tutorial>`__
 | `How-tos <howto>`__
@@ -20,6 +22,4 @@ Resources
 Support
 =======
 
-The quickest way to get support is to use the official ``#gral`` IRC channel at freenode.net.
-
-If you think there's a bug in GRAL, or if you have a suggestion, create a new `issue </eseifert/gral/issues>`__ on github.
+If you think there's a bug in GRAL, or if you have a suggestion, create a new `issue <https://github.com/eseifert/gral/issues>`__ on GitHub. Please search the existing issues first — the question may already have been answered there.
