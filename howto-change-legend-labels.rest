@@ -43,4 +43,4 @@ This example uses ``java.text.DateFormat`` to format date values:
 See also
 --------
 
-API docs for `​ValueLegend <http://www.erichseifert.de/dev/gral/latest/apidocs/de/erichseifert/gral/plots/legends/ValueLegend.html>`__
+API docs for `ValueLegend <https://www.erichseifert.de/dev/gral/latest/apidocs/de/erichseifert/gral/plots/legends/ValueLegend.html>`__

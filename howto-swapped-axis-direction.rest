@@ -6,4 +6,4 @@ Usually axes display small values on the left and increasing values to the right
 .. code:: java
 
     AxisRenderer rendererX = plot.getAxisRenderer(XYPlot.AXIS_X);
-    axisRendererX.setShapeDirectionSwapped(true);
+    rendererX.setShapeDirectionSwapped(true);

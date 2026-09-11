@@ -1,15 +1,15 @@
 Styling plots, axes, and data series
 ====================================
 
-The goal of this tutorial is to show how the appearance of a plots and its parts
-can be changed to fit your need. For this purpose, we will create a simple
+The goal of this tutorial is to show how the appearance of a plot and its parts
+can be changed to fit your needs. For this purpose, we will create a simple
 scatter plot and style its plot area, its data points, and its axes.
 
 
 Creating a plot
 ---------------
 
-First, we need some data plot. A simple point cloud with random data will do:
+First, we need some data to plot. A simple point cloud with random data will do:
 
 .. code:: java
 
@@ -33,7 +33,7 @@ separate data series:
     DataSeries series2 = new DataSeries("Series 2", data, 0, 2);
     XYPlot plot = new XYPlot(series1, series2);
 
-This is how our unstyled plot looks like:
+This is what our unstyled plot looks like:
 
 .. image:: https://eseifert.github.io/gral/tutorial/styling/unstyled.png
 
@@ -75,7 +75,7 @@ the color and width of the border around the plot area:
 
 .. code:: java
 
-    plot.getPlotArea().setBorderColor(new Color(0.0f, 0.2f, 0.8f));
+    plot.getPlotArea().setBorderColor(new Color(0.0f, 0.3f, 1.0f));
     plot.getPlotArea().setBorderStroke(new BasicStroke(2f));
 
 This is the result of styling the plot area:
@@ -89,12 +89,12 @@ Styling the data series
 To see which point in the scatter plot belongs to which data series it would be nice
 to change the symbols and colors of all data points belonging to a certain series.
 
-In out case we want all points of *Series 1* to be displayed as semi-transparent blue circles.
+In our case we want all points of *Series 1* to be displayed as semi-transparent blue circles.
 So we use the following code to change the settings of the corresponding ``PointRenderer``:
 
 .. code:: java
 
-    PointRenderer points1 = new DefaultPointRenderer();
+    PointRenderer points1 = new DefaultPointRenderer2D();
     points1.setShape(new Ellipse2D.Double(-3.0, -3.0, 6.0, 6.0));
     points1.setColor(new Color(0.0f, 0.3f, 1.0f, 0.3f));
     plot.setPointRenderers(series1, points1);
@@ -104,7 +104,7 @@ semi-transparent black rectangles:
 
 .. code:: java
 
-    PointRenderer points2 = new DefaultPointRenderer();
+    PointRenderer points2 = new DefaultPointRenderer2D();
     points2.setShape(new Rectangle2D.Double(-2.5, -2.5, 5.0, 5.0));
     points2.setColor(new Color(0.0f, 0.0f, 0.0f, 0.3f));
     plot.setPointRenderers(series2, points2);
@@ -121,17 +121,18 @@ Finally, we will make the axes nicer. We'll give each axis a label, so it can be
 
 .. code:: java
 
-    plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setLabel("X");
-    plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setLabel("Y");
+    plot.getAxisRenderer(XYPlot.AXIS_X).setLabel(new Label("X"));
+    plot.getAxisRenderer(XYPlot.AXIS_Y).setLabel(new Label("Y"));
 
 Although the default spacing of tick marks usually leads to good results, sometimes
 it needs to be adjusted. To get the correct spacing for each axis it is necessary to
-chage the ``TICKS_SPACING`` setting of the x and y axis to suitable values:
+change the ``tickSpacing`` property of the x and y axis renderers to suitable
+values:
 
 .. code:: java
 
-    plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setTickSpacing(1.0);
-    plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setTickSpacing(2.0);
+    plot.getAxisRenderer(XYPlot.AXIS_X).setTickSpacing(1.0);
+    plot.getAxisRenderer(XYPlot.AXIS_Y).setTickSpacing(2.0);
 
 Now, we will move the axes to the border of our plot area. To do this, we simply move
 the intersection point to most negative value that is allowed:
@@ -139,8 +140,8 @@ the intersection point to most negative value that is allowed:
 
 .. code:: java
 
-    plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setIntersection(-Double.MAX_VALUE);
-    plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setIntersection(-Double.MAX_VALUE);
+    plot.getAxisRenderer(XYPlot.AXIS_X).setIntersection(-Double.MAX_VALUE);
+    plot.getAxisRenderer(XYPlot.AXIS_Y).setIntersection(-Double.MAX_VALUE);
 
 This is the result of styling the axis renderers:
 
@@ -150,7 +151,7 @@ This is the result of styling the axis renderers:
 Final code
 ----------
 
-Finally, here is the code for a displaying the plot in a Java Swing frame:
+Finally, here is the code for displaying the plot in a Java Swing frame:
 
 .. code:: java
 
@@ -161,20 +162,17 @@ Finally, here is the code for a displaying the plot in a Java Swing frame:
     import java.awt.Color;
     import java.awt.geom.Ellipse2D;
     import java.awt.geom.Rectangle2D;
-    import java.io.IOException;
 
     import javax.swing.JFrame;
 
     import de.erichseifert.gral.data.DataSeries;
     import de.erichseifert.gral.data.DataTable;
-    import de.erichseifert.gral.plots.BarPlot;
-    import de.erichseifert.gral.plots.PlotArea;
+    import de.erichseifert.gral.graphics.Insets2D;
+    import de.erichseifert.gral.graphics.Label;
     import de.erichseifert.gral.plots.XYPlot;
-    import de.erichseifert.gral.plots.axes.AxisRenderer;
-    import de.erichseifert.gral.plots.points.DefaultPointRenderer;
+    import de.erichseifert.gral.plots.points.DefaultPointRenderer2D;
     import de.erichseifert.gral.plots.points.PointRenderer;
     import de.erichseifert.gral.ui.InteractivePanel;
-    import de.erichseifert.gral.util.Insets2D;
 
     public class Styling extends JFrame {
         public Styling() {
@@ -206,26 +204,26 @@ Finally, here is the code for a displaying the plot in a Java Swing frame:
 
             // Style the plot area
             plot.getPlotArea().setBorderColor(new Color(0.0f, 0.3f, 1.0f));
-            plot.getPlotArea().setBorderStroke(PlotArea.BORDER, new BasicStroke(2f));
+            plot.getPlotArea().setBorderStroke(new BasicStroke(2f));
 
             // Style data series
-            PointRenderer points1 = new DefaultPointRenderer();
+            PointRenderer points1 = new DefaultPointRenderer2D();
             points1.setShape(new Ellipse2D.Double(-3.0, -3.0, 6.0, 6.0));
             points1.setColor(new Color(0.0f, 0.3f, 1.0f, 0.3f));
             plot.setPointRenderers(series1, points1);
 
-            PointRenderer points2 = new DefaultPointRenderer();
+            PointRenderer points2 = new DefaultPointRenderer2D();
             points2.setShape(new Rectangle2D.Double(-2.5, -2.5, 5, 5));
             points2.setColor(new Color(0.0f, 0.0f, 0.0f, 0.3f));
             plot.setPointRenderers(series2, points2);
 
             // Style axes
-            plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setLabel("X");
-            plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setLabel("Y");
-            plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setTickSpacing(1.0);
-            plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setTickSpacing(2.0);
-            plot.getAxisRenderers(XYPlot.AXIS_X).get(0).setIntersection(-Double.MAX_VALUE);
-            plot.getAxisRenderers(XYPlot.AXIS_Y).get(0).setIntersection(-Double.MAX_VALUE);
+            plot.getAxisRenderer(XYPlot.AXIS_X).setLabel(new Label("X"));
+            plot.getAxisRenderer(XYPlot.AXIS_Y).setLabel(new Label("Y"));
+            plot.getAxisRenderer(XYPlot.AXIS_X).setTickSpacing(1.0);
+            plot.getAxisRenderer(XYPlot.AXIS_Y).setTickSpacing(2.0);
+            plot.getAxisRenderer(XYPlot.AXIS_X).setIntersection(-Double.MAX_VALUE);
+            plot.getAxisRenderer(XYPlot.AXIS_Y).setIntersection(-Double.MAX_VALUE);
 
             // Display on screen
             getContentPane().add(new InteractivePanel(plot), BorderLayout.CENTER);

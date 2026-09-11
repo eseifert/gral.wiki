@@ -9,7 +9,7 @@ You can define a completely new shape:
 
     PointRenderer pointRenderer = plot.getPointRenderers(data).get(0);
     // Create a new rectangle which is 10 units wide and 20 units high
-    Shape newShape = new Rectangle.Double(-5.0, -10.0, 10.0, 20.0);
+    Shape newShape = new Rectangle2D.Double(-5.0, -10.0, 10.0, 20.0);
     pointRenderer.setShape(newShape);
 
 You can scale the current shape:
@@ -21,3 +21,9 @@ You can scale the current shape:
     // Get a new shape that is twice as large
     Shape newShape = AffineTransform.getScaleInstance(2.0, 2.0).createTransformedShape(oldShape);
     pointRenderer.setShape(newShape);
+
+
+See also
+--------
+
+How-to `Use a different shape for data points <howto-point-shape>`__

@@ -25,7 +25,7 @@ Plots
 | `Combine a bar plot with a line plot <howto-combined-bar-line-plot>`__
 | `Change the origin of a plot <howto-change-origin>`__
 | `Change the labels of a legend <howto-change-legend-labels>`__
-| `Put labels of bars below the x-axis in a bar plot <how-to-bar-plot-labels-below-xaxis>`__
+| `Put labels of bars below the x-axis in a bar plot <howto-bar-plot-labels-below-xaxis>`__
 
 
 Axes

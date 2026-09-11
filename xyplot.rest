@@ -2,7 +2,7 @@ Plotting a 2D sine graph
 ========================
 
 This page will show a step by step example on the basic usage of GRAL. What we
-want to achieve is small line plot that looks like this:
+want to achieve is a small line plot that looks like this:
 
 .. image:: https://eseifert.github.io/gral/tutorial/xyplot/result.png
 
@@ -21,7 +21,7 @@ our plot on the screen:
     public class LinePlotTest extends JFrame {
         public LinePlotTest() {
             setDefaultCloseOperation(EXIT_ON_CLOSE);
-            setSize(800, 600);
+            setSize(600, 400);
             // Insert rest of the code here
         }
 
@@ -54,11 +54,11 @@ However, for now we create the data by hand. A basic implementation of
     ...
 
 
-Which plot do i have to create?
+Which plot do I have to create?
 -------------------------------
 
 Next, we have to create a line plot. In GRAL a 2D line plot is created as a x-y
-plot with a special styling. So we have create a x-y plot first
+plot with a special styling. So we have to create an x-y plot first
 (``de.erichseifert.gral.plots.XYPlot``) and tell it which data it should
 display:
 
@@ -74,7 +74,7 @@ How do I display it?
 --------------------
 
 The plot has to be shown in our frame. To achieve this, we simply add the plot
-to our frame by wrapping it in an ``de.erichseifert.gral.ui.InteractivePanel``
+to our frame by wrapping it in a ``de.erichseifert.gral.ui.InteractivePanel``
 instance, a ready-to-use Swing component provided by GRAL:
 
 
@@ -95,11 +95,11 @@ and the left mouse button to move the plot. It also provides a context menu
 where you can reset the view or export the current plot area to a file.
 
 
-How can i make it look better?
+How can I make it look better?
 ------------------------------
 
 As mentioned at the beginning, we want a line plot, so we have to change the
-appearance of out plot. To show connecting lines on our data we have to use a
+appearance of our plot. To show connecting lines on our data we have to use a
 line renderer (``de.erichseifert.gral.plots.lines.LineRenderer``) and we can
 use a very basic renderer
 (``de.erichseifert.gral.plots.lines.DefaultLineRenderer2D``):
@@ -137,7 +137,6 @@ So this is the final code of our small example:
     import de.erichseifert.gral.plots.XYPlot;
     import de.erichseifert.gral.plots.lines.DefaultLineRenderer2D;
     import de.erichseifert.gral.plots.lines.LineRenderer;
-    import de.erichseifert.gral.plots.points.PointRenderer;
     import de.erichseifert.gral.ui.InteractivePanel;
 
     public class LinePlotTest extends JFrame {
@@ -178,12 +177,16 @@ data from a file with tab separated values you could use the following code:
 .. code:: java
 
     DataReader reader = DataReaderFactory.getInstance().get("text/tab-separated-values");
-    data = reader.read(new FileInputStream(filename), Double.class, Double.class);
+    DataSource data = reader.read(new FileInputStream(filename), Double.class, Double.class);
+
+Note that ``read`` hands back a ``DataSource``, not a ``DataTable``. That is
+enough for plotting; you only need a ``DataTable`` if you want to modify or
+sort the data afterwards.
 
 
 After you have prepared your data and look at your plot you will see that GRAL
 automatically chose the number of tick marks along each axis. If it doesn't suit
-your need you can also set the spacing manually:
+your needs you can also set the spacing manually:
 
 .. code:: java
 

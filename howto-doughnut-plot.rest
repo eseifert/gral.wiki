@@ -1,9 +1,18 @@
 How can I create a doughnut plot?
 =================================
 
-In GRAL a donut or doughnut plot is merely a pie plot with a hole in its center. Use the ``innerRradius`` property to change the radius relative to the outer radius:
+In GRAL a donut or doughnut plot is merely a pie plot with a hole in its center. The hole is a property of the renderer that draws the slices, not of the plot itself. Use the ``innerRadius`` property of the ``PieSliceRenderer`` to set the radius of the hole relative to the outer radius:
 
 .. code:: java
 
     PiePlot plot = new PiePlot(data);
-    plot.setInnerRradius(0.4);
+    PieSliceRenderer sliceRenderer = (PieSliceRenderer) plot.getPointRenderer(data);
+    sliceRenderer.setInnerRadius(0.4);
+
+``PieSliceRenderer`` is a nested class of ``PiePlot``, so it is imported as ``de.erichseifert.gral.plots.PiePlot.PieSliceRenderer``.
+
+
+See also
+--------
+
+How-to `Create empty sections in a pie plot <howto-pie-plot-gap>`__

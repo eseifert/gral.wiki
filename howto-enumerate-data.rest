@@ -2,7 +2,7 @@ How can I add a column with row numbers to my data?
 ===================================================
 
 In order to add a column with row numbers you can use the class
-`de.erichseifert.gral.data.EnumeratedData <http://www.erichseifert.de/dev/gral/latest/apidocs/de/erichseifert/gral/data/EnumeratedData.html>`__
+`de.erichseifert.gral.data.EnumeratedData <https://www.erichseifert.de/dev/gral/latest/apidocs/de/erichseifert/gral/data/EnumeratedData.html>`__
 which adds a linear enumerations to an existing data source.
 
 Let's assume you have data source containing several values:

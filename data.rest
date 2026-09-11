@@ -5,8 +5,8 @@ GRAL provides a set of interfaces and classes to deal with data sources. The
 most important is ``de.erichseifert.gral.data.DataSource``. This interface is
 used to feed plots with data and also as input for data filters.
 
-``DataSource`` objects can also processed various ways and the processed data
-can then be exported to files.
+``DataSource`` objects can also be processed in various ways and the processed
+data can then be exported to files.
 
 
 Getting a ``DataSource``
@@ -18,14 +18,10 @@ the local file system. To do this we create a new method called ``readData``:
 .. code:: java
 
     public static DataSource readData(String filename) throws IOException {
-        FileInputStream dataStream = new FileInputStream(filename);
         DataReaderFactory factory = DataReaderFactory.getInstance();
         DataReader reader = factory.get("text/tab-separated-values");
-        try {
-            DataSource data = reader.read(dataStream, Double.class, Double.class);
-            return data;
-        } finally {
-            dataStream.close();
+        try (InputStream dataStream = new FileInputStream(filename)) {
+            return reader.read(dataStream, Double.class, Double.class);
         }
     }
 
@@ -34,18 +30,18 @@ similar data from different files. First, ``readData`` opens the file as a
 ``java.io.FileInputStream``. Then it uses the instance of the class
 ``de.erichseifert.gral.io.data.DataReaderFactory`` to get a new
 ``de.erichseifert.gral.io.data.DataReader`` object. For CSV files with tabs
-as spearator character we have to use the MIME type
+as separator character we have to use the MIME type
 ``text/tab-separated-values``. The resulting object is responsible for
 actually doing the work. We could also change the settings on how the data
 should be imported using the ``DataReader``. Next, use the ``read`` method
-of the reader to import the data into a ``DataSource`` object. Errors can
-occur during the import so we have to take care the data source we be closed
-even when there is an error. The ``read`` method expects an
+of the reader to import the data into a ``DataSource`` object. Errors can occur
+during the import, so the stream is opened in a try-with-resources statement and
+is closed even when there is an error. The ``read`` method expects an
 ``java.io.InputStream`` object and a list of the column data types.
 
-We have to be take care of two types of exceptions which can occur in this piece
-of code: A ``FileNotFoundException`` maybe thrown if the file doesn't exist
-and an ``java.io.IOException`` maybe thrown when there is an error while
+We have to take care of two types of exceptions which can occur in this piece
+of code: A ``FileNotFoundException`` may be thrown if the file doesn't exist
+and an ``java.io.IOException`` may be thrown when there is an error while
 reading the CSV data.
 
 The following image shows the result of the data that was imported from a
@@ -82,7 +78,7 @@ Now, we can sort the data by the first column in an ascending order using the
     data.sort(new Ascending(0));
 
 The ``de.erichseifert.gral.data.comparators.Ascending`` object determines
-the ordering and gets the index of the column as a that should be sorted.
+the ordering and gets the index of the column that should be sorted.
 
 
 Filtering
@@ -98,14 +94,14 @@ values which is centered (offset at 15):
 
 .. code:: java
 
-    Kernel kernel = KernelUtils.getUniform(30, 15, 1.0).normalize();
+    Kernel kernel = Kernel.getUniform(30, 15, 1.0).normalize();
 
 Next, we can use the filter to create a new ``DataSource`` object we can plot
 later on:
 
 .. code:: java
 
-    DataSource filtered = new Convolution(data, kernel, Mode.REPEAT, 1);
+    DataSource filtered = new Convolution(data, kernel, Filter2D.Mode.REPEAT, 1);
 
 The following image shows the result of the filtering. This time the data
 points are connected using lines:
@@ -121,14 +117,11 @@ exports the filtered data to a CSV file:
 
 .. code:: java
 
-    private static void writeData(DataSource String filename) throws IOException {
-        FileOutputStream dataStream = new FileOutputStream(filename);
+    private static void writeData(DataSource data, String filename) throws IOException {
         DataWriterFactory factory = DataWriterFactory.getInstance();
         DataWriter writer = factory.get("text/tab-separated-values");
-        try {
+        try (OutputStream dataStream = new FileOutputStream(filename)) {
             writer.write(data, dataStream);
-        } finally {
-            dataStream.close();
         }
     }
 
@@ -148,13 +141,13 @@ line in a nice x-y plot:
     lineRenderer.setColor(Color.BLUE);
     plot.setLineRenderers(filtered, lineRenderer);
 
-The code first creates an of instance of ``de.erichseifert.gral.plots.XYPlot``
+The code first creates an instance of ``de.erichseifert.gral.plots.XYPlot``
 and passes the data sources to its constructor. By default the data sources are
 displayed as points, so the code doesn't have to change anything for the
 unfiltered data. The filtered data should be shown as a line and so the code
 sets the point renderer to ``null``. This will cause no point to be displayed.
 Next, a ``de.erichseifert.gral.plots.lines.DefaultLineRenderer2D`` object is
-created. The color setting of renderer are then changed using the
+created. The color setting of the renderer is then changed using the
 ``setColor`` method. Finally, the data source and the line renderer objects
 are connected using the method ``setLineRenderers`` of the ``XYPlot``
 instance.
@@ -180,12 +173,11 @@ Java Swing window:
     import de.erichseifert.gral.data.*;
     import de.erichseifert.gral.data.comparators.Ascending;
     import de.erichseifert.gral.data.filters.*;
-    import de.erichseifert.gral.data.filters.Filter.Mode;
+    import de.erichseifert.gral.graphics.Insets2D;
     import de.erichseifert.gral.io.data.*;
     import de.erichseifert.gral.plots.XYPlot;
     import de.erichseifert.gral.plots.lines.DefaultLineRenderer2D;
     import de.erichseifert.gral.ui.InteractivePanel;
-    import de.erichseifert.gral.util.Insets2D;
 
     public class DataFiltering extends JFrame {
 
@@ -194,8 +186,8 @@ Java Swing window:
             DataTable data = new DataTable(source);
             data.sort(new Ascending(0));
 
-            Kernel kernel = KernelUtils.getUniform(30, 15, 1.0).normalize();
-            DataSource filtered = new Convolution(data, kernel, Mode.REPEAT, 1);
+            Kernel kernel = Kernel.getUniform(30, 15, 1.0).normalize();
+            DataSource filtered = new Convolution(data, kernel, Filter2D.Mode.REPEAT, 1);
 
             writeData(filtered, "myDataFiltered.csv");
 
@@ -215,25 +207,18 @@ Java Swing window:
         }
 
         private static DataSource readData(String filename) throws IOException {
-            FileInputStream dataStream = new FileInputStream(filename);
             DataReaderFactory factory = DataReaderFactory.getInstance();
             DataReader reader = factory.get("text/tab-separated-values");
-            try {
-                DataSource data = reader.read(dataStream, Double.class, Double.class);
-                return data;
-            } finally {
-                dataStream.close();
+            try (InputStream dataStream = new FileInputStream(filename)) {
+                return reader.read(dataStream, Double.class, Double.class);
             }
         }
 
         private static void writeData(DataSource data, String filename) throws IOException {
-            FileOutputStream dataStream = new FileOutputStream(filename);
             DataWriterFactory factory = DataWriterFactory.getInstance();
             DataWriter writer = factory.get("text/tab-separated-values");
-            try {
+            try (OutputStream dataStream = new FileOutputStream(filename)) {
                 writer.write(data, dataStream);
-            } finally {
-                dataStream.close();
             }
         }
 

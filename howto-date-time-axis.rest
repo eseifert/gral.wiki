@@ -3,32 +3,36 @@ How can I display date or time labels on my axis?
 
 Any class derived from ``java.text.Format`` can be used to format axis labels. So if you want to display labels with date and/or time information, it's best to use the responsible classes from the Java API:
 
-Example which uses ``​java.text.DateFormat`` to show only minutes and seconds:
+Example which uses ``java.text.DateFormat`` to show a short time of day:
 
 .. code:: java
 
+    long now = System.currentTimeMillis();
     DataTable data = new DataTable(Long.class, Double.class);
-    data.add(System.currentTimeMillis(), 1.23);
-    data.add(System.currentTimeMillis(), 1.24);
-    data.add(System.currentTimeMillis(), 1.25);
+    data.add(now, 1.23);
+    data.add(now + 60_000L, 1.24);
+    data.add(now + 120_000L, 1.25);
 
     XYPlot plot = new XYPlot(data);
-    // Format all number as time
+    // Format all numbers on the x axis as time
     AxisRenderer rendererX = plot.getAxisRenderer(XYPlot.AXIS_X);
-    DateFormat dateFormat = DateFormat.getTimeInstance(DateFormat.SIMPLE);
+    DateFormat dateFormat = DateFormat.getTimeInstance(DateFormat.SHORT);
     rendererX.setTickLabelFormat(dateFormat);
 
-Example which uses ``​java.text.SimpleDateFormat`` to show date and time in an ​ISO 8601-like format:
+``DateFormat`` offers the styles ``SHORT``, ``MEDIUM``, ``LONG``, and ``FULL``.
+
+Example which uses ``java.text.SimpleDateFormat`` to show date and time in an ISO 8601-like format:
 
 .. code:: java
 
+    long now = System.currentTimeMillis();
     DataTable data = new DataTable(Long.class, Double.class);
-    data.add(System.currentTimeMillis(), 1.23);
-    data.add(System.currentTimeMillis(), 1.24);
-    data.add(System.currentTimeMillis(), 1.25);
+    data.add(now, 1.23);
+    data.add(now + 60_000L, 1.24);
+    data.add(now + 120_000L, 1.25);
 
     XYPlot plot = new XYPlot(data);
-    // Format all number as time
+    // Format all numbers on the x axis as date and time
     AxisRenderer rendererX = plot.getAxisRenderer(XYPlot.AXIS_X);
     DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ");
     rendererX.setTickLabelFormat(dateFormat);

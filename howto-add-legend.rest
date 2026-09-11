@@ -11,7 +11,7 @@ To change the direction of the legend items set the orientation property of the 
 
 .. code:: java
 
-    plot.getLegend().getLegend().setOrientation(Orientation.HORIZONTAL);
+    plot.getLegend().setOrientation(Orientation.HORIZONTAL);
 
 
 See also

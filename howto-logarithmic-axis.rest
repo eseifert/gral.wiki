@@ -3,13 +3,21 @@ How can I use a logarithmic axis?
 
 GRAL's ``Plot`` class allows you to set arbitrary renderers for any axis of the plot. Those renderers are responsible for how the axis will be rendered. At the moment there are two renderers you can use:
 
-- `LinearRenderer2D <http://www.erichseifert.de/dev/gral/latest/apidocs/de/erichseifert/gral/plots/axes/LinearRenderer2D.html>`__
-- `​LogarithmicRenderer2D <http://www.erichseifert.de/dev/gral/latest/apidocs/de/erichseifert/gral/plots/axes/LogarithmicRenderer2D.html>`__
+- `LinearRenderer2D <https://www.erichseifert.de/dev/gral/latest/apidocs/de/erichseifert/gral/plots/axes/LinearRenderer2D.html>`__
+- `LogarithmicRenderer2D <https://www.erichseifert.de/dev/gral/latest/apidocs/de/erichseifert/gral/plots/axes/LogarithmicRenderer2D.html>`__
 
 Here a snippet on how you can use a logarithmic renderer on an existing ``XYPlot``:
 
 .. code:: java
 
     AxisRenderer rendererX = new LogarithmicRenderer2D();
-    rendererX.setLabel("Logarithmic axis");
+    rendererX.setLabel(new Label("Logarithmic axis"));
     plot.setAxisRenderer(XYPlot.AXIS_X, rendererX);
+
+Note that ``setLabel`` takes a ``de.erichseifert.gral.graphics.Label`` object rather than a string, so that the label can also be rotated, aligned, and given its own font.
+
+
+See also
+--------
+
+How-to `Add a title to an axis <howto-axis-title>`__

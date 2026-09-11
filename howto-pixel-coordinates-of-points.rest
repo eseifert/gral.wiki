@@ -1,18 +1,21 @@
+How can I get the pixel coordinates of data points?
+===================================================
+
 In GRAL the screen coordinates of the data points are calculated by querying the ``AxisRenderer`` of each axis.
 
-For a two-dimensional x-y plot GRAL queries the renderer of x axis for the horizontal position and the renderer of the y axis for the vertical position. Given the data point values ``x`` and ``y``, it would as follows:
+For a two-dimensional x-y plot GRAL queries the renderer of the x axis for the horizontal position and the renderer of the y axis for the vertical position. ``worldToView`` needs the ``Axis`` it should convert for, so fetch both the axis and its renderer. Given the data point values ``x`` and ``y``, it would be as follows:
 
 .. code:: java
+
+    Axis axisX = plot.getAxis(XYPlot.AXIS_X);
+    Axis axisY = plot.getAxis(XYPlot.AXIS_Y);
 
     double pixelX = plot.getAxisRenderer(XYPlot.AXIS_X).worldToView(axisX, x, true);
     double pixelY = plot.getAxisRenderer(XYPlot.AXIS_Y).worldToView(axisY, y, true);
 
-The axes are positioned inside a plot area (``PlotArea``). In order to get the absolute position in the plot area, we have to translate the pixel coordinates:
+These coordinates are relative to the plot area (``PlotArea``) and, like all Java 2D coordinates, grow downwards. To get the position within the plot, translate them by the origin of the plot area and flip the vertical axis:
 
 .. code:: java
-
-    double pixelX = plot.getAxisRenderer(XYPlot.AXIS_X).worldToView(axisX, x, true);
-    double pixelY = plot.getAxisRenderer(XYPlot.AXIS_Y).worldToView(axisY, y, true);
 
     double plotAreaHeight = plot.getPlotArea().getHeight();
     double plotAreaX = plot.getPlotArea().getX();

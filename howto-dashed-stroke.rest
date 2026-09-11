@@ -1,7 +1,7 @@
 How can I use a dashed line to connect data points?
 ===================================================
 
-GRAL uses Java's ``​java.awt.Stroke`` interface to draw lines. Use any class implementing
+GRAL uses Java's ``java.awt.Stroke`` interface to draw lines. Use any class implementing
 this interface, like ``BasicStroke``:
 
 .. code:: java

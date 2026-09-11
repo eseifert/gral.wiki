@@ -1,0 +1,18 @@
+How can I put the labels of bars below the x-axis in a bar plot?
+================================================================
+
+Bars are drawn by a ``BarRenderer``, which is a ``PointRenderer``. Value labels are hidden by default, so they have to be switched on first. The ``valueLocation`` property then controls where the label is placed relative to the bar; ``Location.SOUTH`` puts it below the bar:
+
+.. code:: java
+
+    PointRenderer pointRenderer = plot.getPointRenderers(data).get(0);
+    pointRenderer.setValueVisible(true);
+    pointRenderer.setValueLocation(Location.SOUTH);
+
+``Location`` is ``de.erichseifert.gral.graphics.Location``.
+
+
+See also
+--------
+
+How-to `Set the colors for the bars in a bar plot <howto-bar-plot-colors>`__

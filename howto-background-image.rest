@@ -6,7 +6,7 @@ To add a image to the background of the plot area use the following code:
 .. code:: java
 
     try {
-        String bgImageUrl = "https://eseifert.github.io/logos/GRAL.png";
+        String bgImageUrl = "https://eseifert.github.io/gral/logo.png";
         BufferedImage bgImage = ImageIO.read(new URL(bgImageUrl));
         TexturePaint background = new TexturePaint(bgImage, new Rectangle2D.Double(0.0, 0.0, 1.0, 1.0));
         plot.getPlotArea().setBackground(background);
