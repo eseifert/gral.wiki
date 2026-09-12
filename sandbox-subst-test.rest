@@ -1,0 +1,16 @@
+Substitution rendering test
+===========================
+
+Temporary page. Checks whether inline image substitutions render inside grid
+table cells. Delete after checking.
+
+.. |scatter| image:: https://eseifert.github.io/gral/comparison/scatter.png
+   :alt: Scatter plot
+
++----------------------+-------+
+| Row                  | Value |
++======================+=======+
+| |scatter| **Scatter**| yes   |
++----------------------+-------+
+| plain label          | no    |
++----------------------+-------+
