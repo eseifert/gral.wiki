@@ -5,11 +5,14 @@ In GRAL a donut or doughnut plot is merely a pie plot with a hole in its center.
 
 .. code:: java
 
-    PiePlot plot = new PiePlot(data);
-    PieSliceRenderer sliceRenderer = (PieSliceRenderer) plot.getPointRenderer(data);
+    DataSource pieData = PiePlot.createPieData(data);
+    PiePlot plot = new PiePlot(pieData);
+    PieSliceRenderer sliceRenderer = (PieSliceRenderer) plot.getPointRenderer(pieData);
     sliceRenderer.setInnerRadius(0.4);
 
 ``PieSliceRenderer`` is a nested class of ``PiePlot``, so it is imported as ``de.erichseifert.gral.plots.PiePlot.PieSliceRenderer``.
+
+Since 0.12 the data source of a pie plot has to be prepared with ``PiePlot.createPieData(DataSource)``, which accumulates the slice values. Pass that prepared source to ``getPointRenderer`` as well, not the original table.
 
 
 See also

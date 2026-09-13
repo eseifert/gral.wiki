@@ -11,4 +11,6 @@ In order to create an empty section in a pie simply use a negative value:
     // This is an empty section of size 3
     data.add(-3);
 
-    PiePlot plot = new PiePlot(data);
+    PiePlot plot = new PiePlot(PiePlot.createPieData(data));
+
+Since 0.12 the data source of a pie plot has to be prepared with ``PiePlot.createPieData(DataSource)``, which accumulates the slice values.
