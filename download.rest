@@ -1,7 +1,36 @@
 If you aren't using a build management system you can simply download the ``gral-core`` JAR and add it to your project's classpath. If you do use one, see `Add GRAL to your project <usage>`__ instead.
 
-Version 0.13
+Version 0.14
 ============
+Released on 2026-09-16. Requires Java 11 or later.
+
++---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| GRAL                      | `gral-core-0.14.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-core/0.14/gral-core-0.14.jar>`__ (337 KiB)                 |
++---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| Source code               | `gral-core-0.14-sources.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-core/0.14/gral-core-0.14-sources.jar>`__ (352 KiB) |
++---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| JavaDoc API documentation | `gral-core-0.14-javadoc.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-core/0.14/gral-core-0.14-javadoc.jar>`__ (4.9 MiB) |
++---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
+
+The example applications are a separate, runnable JAR. Start it with
+``java -jar gral-examples-0.14.jar`` to browse a demo of every plot type; it
+needs ``gral-core`` on the classpath.
+
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+| Examples    | `gral-examples-0.14.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-examples/0.14/gral-examples-0.14.jar>`__ (47 KiB)                 |
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+| Source code | `gral-examples-0.14-sources.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-examples/0.14/gral-examples-0.14-sources.jar>`__ (43 KiB) |
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Exporting to EPS, PDF, or SVG additionally needs `VectorGraphics2D
+<https://repo1.maven.org/maven2/de/erichseifert/vectorgraphics2d/VectorGraphics2D/0.13/VectorGraphics2D-0.13.jar>`__
+(92 KiB) on the classpath at runtime.
+
+Previous versions
+=================
+
+Version 0.13
+------------
 Released on 2026-09-13. Requires Java 11 or later.
 
 +---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
@@ -11,23 +40,6 @@ Released on 2026-09-13. Requires Java 11 or later.
 +---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | JavaDoc API documentation | `gral-core-0.13-javadoc.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-core/0.13/gral-core-0.13-javadoc.jar>`__ (4.9 MiB) |
 +---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
-
-The example applications are a separate, runnable JAR. Start it with
-``java -jar gral-examples-0.13.jar`` to browse a demo of every plot type; it
-needs ``gral-core`` on the classpath.
-
-+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
-| Examples    | `gral-examples-0.13.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-examples/0.13/gral-examples-0.13.jar>`__ (47 KiB)                 |
-+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
-| Source code | `gral-examples-0.13-sources.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-examples/0.13/gral-examples-0.13-sources.jar>`__ (43 KiB) |
-+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
-
-Exporting to EPS, PDF, or SVG additionally needs `VectorGraphics2D
-<https://repo1.maven.org/maven2/de/erichseifert/vectorgraphics2d/VectorGraphics2D/0.13/VectorGraphics2D-0.13.jar>`__
-(92 KiB) on the classpath at runtime.
-
-Previous versions
-=================
 
 Version 0.12
 ------------
