@@ -160,7 +160,9 @@ Final code
 ==========
 
 This is how the final code would look like if we want to show the plot in a
-Java Swing window:
+Java Swing window. It uses ``InteractivePanel``, which ships in the
+``gral-swing`` module since 0.15, so ``gral-core`` alone is not enough to
+compile it:
 
 .. code:: java
 

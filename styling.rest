@@ -151,7 +151,9 @@ This is the result of styling the axis renderers:
 Final code
 ----------
 
-Finally, here is the code for displaying the plot in a Java Swing frame:
+Finally, here is the code for displaying the plot in a Java Swing frame. As of
+0.15 it needs the ``gral-swing`` module on the classpath as well as
+``gral-core``:
 
 .. code:: java
 

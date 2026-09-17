@@ -2,6 +2,7 @@
 | `Comparison to other libraries <comparison>`__
 | `Get GRAL <download>`__
 | `Add GRAL to your project <usage>`__
+| `Upgrading <upgrading>`__
 | `Examples gallery <gallery>`__
 | `Tutorials <tutorial>`__
 | `How-tos <howto>`__

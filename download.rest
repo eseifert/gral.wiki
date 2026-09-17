@@ -1,7 +1,45 @@
-If you aren't using a build management system you can simply download the ``gral-core`` JAR and add it to your project's classpath. If you do use one, see `Add GRAL to your project <usage>`__ instead.
+If you aren't using a build management system you can download the JARs below and add them to your project's classpath. If you do use one, see `Add GRAL to your project <usage>`__ instead.
+
+Since 0.15 the Swing and JavaFX components are JARs of their own; ``gral-core`` alone draws plots into images and files. `Upgrading GRAL <upgrading>`__ explains the split.
+
+Version 0.15
+============
+Released on 2026-09-17. Requires Java 11 or later.
+
++---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| GRAL core                 | `gral-core-0.15.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-core/0.15/gral-core-0.15.jar>`__ (318 KiB)                 |
++---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| Swing components          | `gral-swing-0.15.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-swing/0.15/gral-swing-0.15.jar>`__ (23 KiB)               |
++---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| JavaFX components         | `gral-javafx-0.15.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-javafx/0.15/gral-javafx-0.15.jar>`__ (16 KiB)            |
++---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| Source code               | `gral-core-0.15-sources.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-core/0.15/gral-core-0.15-sources.jar>`__ (339 KiB) |
++---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| JavaDoc API documentation | `gral-core-0.15-javadoc.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-core/0.15/gral-core-0.15-javadoc.jar>`__ (4.8 MiB) |
++---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
+
+Source and JavaDoc JARs for ``gral-swing`` and ``gral-javafx`` are on `Maven
+Central <https://central.sonatype.com/namespace/de.erichseifert.gral>`__ as well.
+
+The example applications are a separate, runnable JAR. Start it with
+``java -jar gral-examples-0.15.jar`` to browse a demo of every plot type; it
+needs ``gral-core`` and ``gral-swing`` on the classpath.
+
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+| Examples    | `gral-examples-0.15.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-examples/0.15/gral-examples-0.15.jar>`__ (48 KiB)                 |
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+| Source code | `gral-examples-0.15-sources.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-examples/0.15/gral-examples-0.15-sources.jar>`__ (45 KiB) |
++-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
+
+Exporting to EPS, PDF, or SVG additionally needs `VectorGraphics2D
+<https://repo1.maven.org/maven2/de/erichseifert/vectorgraphics2d/VectorGraphics2D/0.13/VectorGraphics2D-0.13.jar>`__
+(92 KiB) on the classpath at runtime.
+
+Previous versions
+=================
 
 Version 0.14
-============
+------------
 Released on 2026-09-16. Requires Java 11 or later.
 
 +---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
@@ -11,23 +49,6 @@ Released on 2026-09-16. Requires Java 11 or later.
 +---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | JavaDoc API documentation | `gral-core-0.14-javadoc.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-core/0.14/gral-core-0.14-javadoc.jar>`__ (4.9 MiB) |
 +---------------------------+------------------------------------------------------------------------------------------------------------------------------------------+
-
-The example applications are a separate, runnable JAR. Start it with
-``java -jar gral-examples-0.14.jar`` to browse a demo of every plot type; it
-needs ``gral-core`` on the classpath.
-
-+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
-| Examples    | `gral-examples-0.14.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-examples/0.14/gral-examples-0.14.jar>`__ (47 KiB)                 |
-+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
-| Source code | `gral-examples-0.14-sources.jar <https://repo1.maven.org/maven2/de/erichseifert/gral/gral-examples/0.14/gral-examples-0.14-sources.jar>`__ (43 KiB) |
-+-------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
-
-Exporting to EPS, PDF, or SVG additionally needs `VectorGraphics2D
-<https://repo1.maven.org/maven2/de/erichseifert/vectorgraphics2d/VectorGraphics2D/0.13/VectorGraphics2D-0.13.jar>`__
-(92 KiB) on the classpath at runtime.
-
-Previous versions
-=================
 
 Version 0.13
 ------------

@@ -4,10 +4,33 @@ Add GRAL to your project
 GRAL requires **Java 11** or later. The core library has no compile-time
 dependencies.
 
+Which modules do you need?
+--------------------------
+
+Since 0.15 the library is split into a core and one module per user interface
+toolkit. Pick what you need:
+
++-----------------+------------------------------------------------------------------+
+| ``gral-core``   | The library itself: data, plots, renderers, axes, file I/O,      |
+|                 | vector export. Needs no toolkit and no display.                  |
++-----------------+------------------------------------------------------------------+
+| ``gral-swing``  | ``DrawablePanel`` and ``InteractivePanel``, for showing a plot   |
+|                 | in a Swing window.                                               |
++-----------------+------------------------------------------------------------------+
+| ``gral-javafx`` | ``DrawableCanvas`` and ``InteractiveCanvas``, for showing a plot |
+|                 | in a JavaFX application.                                         |
++-----------------+------------------------------------------------------------------+
+| ``gral``        | ``gral-core`` and ``gral-swing`` together, for projects that     |
+|                 | used ``gral-core`` before the split.                             |
++-----------------+------------------------------------------------------------------+
+
+Coming from 0.14 or earlier? See `Upgrading GRAL <upgrading>`__.
+
 Without build management system
 -------------------------------
 
-You can just add ``gral-core.jar`` to the classpath of your project.
+Add ``gral-core.jar`` to the classpath of your project, plus ``gral-swing.jar``
+for a Swing window or ``gral-javafx.jar`` for a JavaFX application.
 
 Using GRAL with Maven
 ---------------------
@@ -20,8 +43,32 @@ a dependency in your ``pom.xml``:
     <dependency>
         <groupId>de.erichseifert.gral</groupId>
         <artifactId>gral-core</artifactId>
-        <version>0.14</version>
+        <version>0.15</version>
     </dependency>
+
+For a Swing window, add ``gral-swing`` as well, or depend on the aggregate
+artifact ``de.erichseifert.gral:gral``, which is core and Swing together:
+
+.. code:: xml
+
+    <dependency>
+        <groupId>de.erichseifert.gral</groupId>
+        <artifactId>gral-swing</artifactId>
+        <version>0.15</version>
+    </dependency>
+
+For JavaFX, use ``gral-javafx`` instead:
+
+.. code:: xml
+
+    <dependency>
+        <groupId>de.erichseifert.gral</groupId>
+        <artifactId>gral-javafx</artifactId>
+        <version>0.15</version>
+    </dependency>
+
+JavaFX itself is not a dependency of that module: the OpenJFX artifacts are
+specific to the platform they run on, so your application declares them.
 
 Using GRAL with Gradle
 ----------------------
@@ -29,7 +76,11 @@ Using GRAL with Gradle
 .. code:: groovy
 
     dependencies {
-        implementation 'de.erichseifert.gral:gral-core:0.14'
+        implementation 'de.erichseifert.gral:gral-core:0.15'
+        // Only for a Swing window
+        implementation 'de.erichseifert.gral:gral-swing:0.15'
+        // Only for a JavaFX application
+        implementation 'de.erichseifert.gral:gral-javafx:0.15'
     }
 
 Using GRAL with sbt
@@ -37,22 +88,31 @@ Using GRAL with sbt
 
 .. code:: scala
 
-    libraryDependencies += "de.erichseifert.gral" % "gral-core" % "0.14"
+    libraryDependencies += "de.erichseifert.gral" % "gral-core" % "0.15"
+    libraryDependencies += "de.erichseifert.gral" % "gral-swing" % "0.15"
 
 Example applications
 --------------------
 
 The example applications are published as
 ``de.erichseifert.gral:gral-examples`` under the same version. The JAR is
-runnable: ``java -jar gral-examples-0.14.jar`` opens a browser for all example
-plots.
+runnable: ``java -jar gral-examples-0.15.jar`` opens a browser for all example
+plots, and takes the name of an example to start on. The same browser built with
+JavaFX is ``de.erichseifert.gral:gral-javafx-examples``.
 
 Vector export
 -------------
 
 Exporting plots to EPS, PDF, or SVG needs `VectorGraphics2D
 <https://central.sonatype.com/artifact/de.erichseifert.vectorgraphics2d/VectorGraphics2D>`__
-at runtime. It is declared with ``runtime`` scope, so Maven, Gradle, and sbt
-pull it in automatically. GRAL itself compiles and runs without it — only the
-vector writers fail if it is missing. If you manage the classpath by hand and
-want vector export, add ``VectorGraphics2D.jar`` as well.
+at runtime. It is declared by ``gral-core`` with ``runtime`` scope, so Maven,
+Gradle, and sbt pull it in automatically. GRAL itself compiles and runs without
+it — only the vector writers fail if it is missing. If you manage the classpath
+by hand and want vector export, add ``VectorGraphics2D.jar`` as well.
+
+Modules on the module path
+--------------------------
+
+Every JAR carries an ``Automatic-Module-Name`` — ``de.erichseifert.gral``,
+``de.erichseifert.gral.swing`` and ``de.erichseifert.gral.javafx`` — and the
+modules share no package, so they can be used on the JPMS module path.

@@ -75,7 +75,9 @@ How do I display it?
 
 The plot has to be shown in our frame. To achieve this, we simply add the plot
 to our frame by wrapping it in a ``de.erichseifert.gral.ui.InteractivePanel``
-instance, a ready-to-use Swing component provided by GRAL:
+instance, a ready-to-use Swing component provided by GRAL. Since 0.15 it ships
+in the ``gral-swing`` module, which has to be on the classpath in addition to
+``gral-core`` — see `Upgrading GRAL <upgrading>`__:
 
 
 .. code:: java

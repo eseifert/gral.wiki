@@ -1,0 +1,96 @@
+.. Maintainers: newest release first. Add a section for a release only if it
+   asks the reader to change something; a release that only fixes bugs needs
+   no section, and the note under the title covers it.
+
+Upgrading GRAL
+==============
+
+What each release asks you to change, newest first. A version that is not listed
+here needs nothing beyond raising the version number: the releases below are the
+only ones that changed something a project can notice.
+
+Upgrading to 0.15
+-----------------
+
+**The structure of GRAL changed in this release.** The library used to be a
+single artifact; it is now a core plus one module per user interface toolkit.
+
++---------------------------------------------------------+--------------------------------------+
+| Package                                                 | Artifact since 0.15                  |
++=========================================================+======================================+
+| ``de.erichseifert.gral.*`` — the plots, the data model, | ``de.erichseifert.gral:gral-core``   |
+| the renderers, the file I/O, the navigation             |                                      |
++---------------------------------------------------------+--------------------------------------+
+| ``de.erichseifert.gral.ui`` — ``DrawablePanel``,        | ``de.erichseifert.gral:gral-swing``  |
+| ``InteractivePanel``, ``ExportDialog``                  |                                      |
++---------------------------------------------------------+--------------------------------------+
+| ``de.erichseifert.gral.javafx`` — ``DrawableCanvas``,   | ``de.erichseifert.gral:gral-javafx`` |
+| ``InteractiveCanvas``, new in 0.15                      |                                      |
++---------------------------------------------------------+--------------------------------------+
+
+No class was renamed and no package moved. ``InteractivePanel`` is still
+``de.erichseifert.gral.ui.InteractivePanel``; it just ships in a JAR of its own
+now. Your source code does not change — only the list of dependencies does.
+
+What you have to do
+~~~~~~~~~~~~~~~~~~~
+
+- **If you only draw plots into images or files**, nothing. ``gral-core`` alone
+  does that, and it no longer carries any Swing code at all.
+- **If you display plots in a Swing window**, add ``gral-swing`` next to
+  ``gral-core``, or replace both coordinates with the aggregate artifact
+  ``de.erichseifert.gral:gral``, which is the two of them together and is the
+  smallest possible change:
+
+  .. code:: xml
+
+      <dependency>
+          <groupId>de.erichseifert.gral</groupId>
+          <artifactId>gral</artifactId>
+          <version>0.15</version>
+      </dependency>
+
+- **If you manage the classpath by hand**, put ``gral-swing.jar`` beside
+  ``gral-core.jar``. Both are on the `download <download>`__ page.
+- **If you build for JavaFX**, ``gral-javafx`` is new and gives you
+  ``DrawableCanvas`` and ``InteractiveCanvas``, with zoom, pan, a context menu,
+  export and printing. JavaFX itself is not a dependency of the module, because
+  the OpenJFX artifacts differ per platform; your application brings its own.
+
+See `Add GRAL to your project <usage>`__ for the full set of snippets.
+
+What stayed the same
+~~~~~~~~~~~~~~~~~~~~
+
+- Vector export still works the way it did. ``gral-core`` declares
+  VectorGraphics2D at runtime scope, so Maven, Gradle and sbt keep pulling it in
+  for you.
+- The JARs carry ``Automatic-Module-Name`` entries — ``de.erichseifert.gral``,
+  ``de.erichseifert.gral.swing`` and ``de.erichseifert.gral.javafx`` — and share
+  no package, so they behave on the module path.
+
+Upgrading to 0.14
+-----------------
+
+**Everything outside the data package stopped being serializable.** Plots,
+plot areas, axes, legends, renderers, color mappers and every ``Drawable`` no
+longer implement ``java.io.Serializable``, and the ``Serializable`` wrappers for
+AWT types in ``de.erichseifert.gral.util`` were removed along with
+``SerializationUtils``.
+
+If you stored plots with an ``ObjectOutputStream``, rebuild them from their bean
+properties instead — that is what a plot is configured through. Data sources are
+unaffected: ``DataTable``, ``DataSeries``, ``RowSubset``, the filters, the
+comparators and the statistics are still serializable, and that remains a
+supported feature.
+
+Upgrading to 0.12
+-----------------
+
+**GRAL requires Java 11 or later.** 0.11 still ran on Java 6. The artifacts are
+compiled for Java 11 whatever JDK builds them, so a Java 11 runtime is enough;
+building GRAL from source needs a JDK 17 or later, which is what its Gradle
+version requires.
+
+Coming from 0.11, this is also where the JARs stopped being shrunk with
+ProGuard, so an IDE can attach the sources JAR again.
